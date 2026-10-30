@@ -1,0 +1,23 @@
+# EcoKcal
+
+Comparateur de l'empreinte environnementale des aliments **à apport égal** : pour 1 000 kcal, 100 g de protéines, de glucides ou de lipides, et non plus seulement au kilo.
+
+## Données
+
+- [AGRIBALYSE® 4](https://data.ademe.fr/datasets/shxqzuee9i461wn9lmdsbnvr) (ADEME, INRAE) : impacts par kg d'aliment.
+- [Table Ciqual](https://ciqual.anses.fr/) (ANSES) : composition pour 100 g, versions 2025 et 2020.
+
+Les deux sources sont sous Licence Ouverte Etalab 2.0.
+
+## Construire
+
+```bash
+python3 build_data.py data/agribalyse4.csv data/ciqual2025.csv data/ciqual2020.csv data/foods.json
+python3 build_site.py
+```
+
+- `build_data.py` relie Agribalyse et Ciqual par le code aliment et attribue une image (emoji, `emoji.py`).
+- `build_site.py` génère le site statique dans `site/` à partir de `app.html` et `site.json` (nom, domaine, liste des duels).
+- `build_page.py` génère une version en une seule page, données incluses.
+
+Pour changer le nom ou le domaine, modifier `site.json` puis relancer `build_site.py`.

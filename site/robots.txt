@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://augustedebroise.github.io/comparateur-alimentaire/sitemap.xml
