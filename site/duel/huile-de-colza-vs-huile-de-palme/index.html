@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Huile de colza ou huile de palme : lequel pollue le plus ? | EcoKcal</title>
-<meta name="description" content="À lipides égaux, l&#x27;avantage va à l&#x27;huile de palme : 0,298 kg CO₂e pour 100 g de lipides, contre 0,313 pour l&#x27;huile de colza, soit 1,1 fois moins. Comparez l&#x27;huile de colza et l&#x27;huile de palme au kilo, à calories égales et par nutriment, d&#x27;après Agribalyse 4.">
+<meta name="description" content="À lipides égaux, l&#x27;avantage va à l&#x27;huile de palme : 0,298 kg CO₂e pour 100 g de lipides, contre 0,313 pour l&#x27;huile de colza, soit 1,1 fois moins.">
 <link rel="canonical" href="https://ecokcal.fr/duel/huile-de-colza-vs-huile-de-palme/">
 
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:site_name" content="EcoKcal">
 <meta property="og:title" content="Huile de colza ou huile de palme : lequel pollue le plus ? | EcoKcal">
-<meta property="og:description" content="À lipides égaux, l&#x27;avantage va à l&#x27;huile de palme : 0,298 kg CO₂e pour 100 g de lipides, contre 0,313 pour l&#x27;huile de colza, soit 1,1 fois moins. Comparez l&#x27;huile de colza et l&#x27;huile de palme au kilo, à calories égales et par nutriment, d&#x27;après Agribalyse 4.">
+<meta property="og:description" content="À lipides égaux, l&#x27;avantage va à l&#x27;huile de palme : 0,298 kg CO₂e pour 100 g de lipides, contre 0,313 pour l&#x27;huile de colza, soit 1,1 fois moins.">
 <meta property="og:url" content="https://ecokcal.fr/duel/huile-de-colza-vs-huile-de-palme/">
 <meta name="twitter:card" content="summary">
 <meta name="theme-color" content="#0f7356">
@@ -33,6 +33,14 @@ img { max-width: 100%; }
 .crumbs { font-size: 0.84rem; color: var(--muted); }
 .crumbs a { color: var(--muted); }
 .credits { font-size: 0.8rem; color: var(--muted); }
+.tbl-wrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+.tbl { width: 100%; border-collapse: collapse; font-size: 0.92rem; font-variant-numeric: tabular-nums; }
+.tbl caption { text-align: left; font-weight: 600; padding: 12px 16px 4px; }
+.tbl th, .tbl td { padding: 8px 16px; text-align: right; border-top: 1px solid var(--line); white-space: nowrap; }
+.tbl th:first-child, .tbl td:first-child { text-align: left; white-space: normal; }
+.tbl thead th { color: var(--muted); font-weight: 600; }
+.tbl-e { margin-right: 6px; }
+.tbl-note { font-size: 0.8rem; color: var(--muted); }
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Huile de colza ou huile de palme : lequel a le plus d'impact sur le climat ?", "acceptedAnswer": {"@type": "Answer", "text": "À lipides égaux, l'avantage va à l'huile de palme : 0,298 kg CO₂e pour 100 g de lipides, contre 0,313 pour l'huile de colza, soit 1,1 fois moins."}}, {"@type": "Question", "name": "Et au kilo ?", "acceptedAnswer": {"@type": "Answer", "text": "Au kilo, l'avantage va à l'huile de palme : 2,98 kg CO₂e, contre 3,13 pour l'huile de colza, soit 1,1 fois moins."}}, {"@type": "Question", "name": "Et à calories égales ?", "acceptedAnswer": {"@type": "Answer", "text": "À calories égales, l'avantage va à l'huile de palme : 0,331 kg CO₂e pour 1 000 kcal, contre 0,348 pour l'huile de colza, soit 1,1 fois moins."}}, {"@type": "Question", "name": "Et pour l'ensemble de l'environnement ?", "acceptedAnswer": {"@type": "Answer", "text": "Sur le score environnemental unique d'Agribalyse (16 indicateurs : climat, eau, sols, particules…), à lipides égaux, l'avantage va à l'huile de palme : 0,0255 mPt pour 100 g de lipides, contre 0,0373 pour l'huile de colza, soit 1,5 fois moins."}}, {"@type": "Question", "name": "Pourquoi comparer à apport égal plutôt qu'au kilo ?", "acceptedAnswer": {"@type": "Answer", "text": "Parce qu'on ne mange pas des kilos mais des calories et des nutriments. Deux aliments n'apportent pas la même chose pour 100 g : les comparer au kilo favorise les aliments riches en eau. Le détail du calcul est sur la page Méthode."}}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://ecokcal.fr/"}, {"@type": "ListItem", "position": 2, "name": "Duels", "item": "https://ecokcal.fr/duels/"}, {"@type": "ListItem", "position": 3, "name": "Huile de colza ou huile de palme", "item": "https://ecokcal.fr/duel/huile-de-colza-vs-huile-de-palme/"}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -435,6 +443,12 @@ select { width: auto; max-width: 100%; }
     <section class="panel">
       <div class="panel-head"><h2>Composition pour 100 g</h2><p>Source : table Ciqual (ANSES).</p></div>
       <div class="scroller"><div class="duel" id="b-nut"></div></div>
+    </section>
+    <section class="seo" data-page-duel>
+      <h2>Les chiffres : huile de colza et huile de palme</h2>
+      <div class="tbl-wrap"><table class="tbl"><caption>Émissions et score environnemental, à apport égal</caption><thead><tr><th scope="col">Pour…</th><th scope="col"><span class="tbl-e" aria-hidden="true">🫗</span>Huile de colza</th><th scope="col"><span class="tbl-e" aria-hidden="true">🫗</span>Huile de palme</th></tr></thead><tbody><tr><th scope="row">1 kg d&#x27;aliment</th><td>3,13 kg CO₂e<br><small>0,373 mPt</small></td><td>2,98 kg CO₂e<br><small>0,255 mPt</small></td></tr><tr><th scope="row">1 000 kcal<br><small>soit 111 g / 111 g d'aliment</small></th><td>0,348 kg CO₂e<br><small>0,0414 mPt</small></td><td>0,331 kg CO₂e<br><small>0,0283 mPt</small></td></tr><tr><th scope="row">100 g de lipides<br><small>soit 100 g / 100 g d'aliment</small></th><td>0,313 kg CO₂e<br><small>0,0373 mPt</small></td><td>0,298 kg CO₂e<br><small>0,0255 mPt</small></td></tr></tbody></table></div>
+      <div class="tbl-wrap"><table class="tbl"><caption>Composition pour 100 g</caption><thead><tr><th scope="col">Nutriment</th><th scope="col"><span class="tbl-e" aria-hidden="true">🫗</span>Huile de colza</th><th scope="col"><span class="tbl-e" aria-hidden="true">🫗</span>Huile de palme</th></tr></thead><tbody><tr><th scope="row">Énergie</th><td>900 kcal</td><td>900 kcal</td></tr><tr><th scope="row">Protéines</th><td>0 g</td><td>0 g</td></tr><tr><th scope="row">Glucides</th><td>0 g</td><td>0 g</td></tr><tr><th scope="row">Lipides</th><td>100 g</td><td>100 g</td></tr><tr><th scope="row">Fibres</th><td>0 g</td><td>0 g</td></tr></tbody></table></div>
+      <p class="tbl-note">Sources : Agribalyse 4 (ADEME) pour les émissions (kg CO₂e) et le score environnemental unique (mPt), table Ciqual (ANSES) pour la composition.</p>
     </section>
     <section class="seo" data-page-duel>
       <h2>Questions fréquentes</h2>

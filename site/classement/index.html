@@ -33,6 +33,14 @@ img { max-width: 100%; }
 .crumbs { font-size: 0.84rem; color: var(--muted); }
 .crumbs a { color: var(--muted); }
 .credits { font-size: 0.8rem; color: var(--muted); }
+.tbl-wrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+.tbl { width: 100%; border-collapse: collapse; font-size: 0.92rem; font-variant-numeric: tabular-nums; }
+.tbl caption { text-align: left; font-weight: 600; padding: 12px 16px 4px; }
+.tbl th, .tbl td { padding: 8px 16px; text-align: right; border-top: 1px solid var(--line); white-space: nowrap; }
+.tbl th:first-child, .tbl td:first-child { text-align: left; white-space: normal; }
+.tbl thead th { color: var(--muted); font-weight: 600; }
+.tbl-e { margin-right: 6px; }
+.tbl-note { font-size: 0.8rem; color: var(--muted); }
 </style>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">

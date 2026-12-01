@@ -104,6 +104,14 @@ img { max-width: 100%; }
 .crumbs { font-size: 0.84rem; color: var(--muted); }
 .crumbs a { color: var(--muted); }
 .credits { font-size: 0.8rem; color: var(--muted); }
+.tbl-wrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+.tbl { width: 100%; border-collapse: collapse; font-size: 0.92rem; font-variant-numeric: tabular-nums; }
+.tbl caption { text-align: left; font-weight: 600; padding: 12px 16px 4px; }
+.tbl th, .tbl td { padding: 8px 16px; text-align: right; border-top: 1px solid var(--line); white-space: nowrap; }
+.tbl th:first-child, .tbl td:first-child { text-align: left; white-space: normal; }
+.tbl thead th { color: var(--muted); font-weight: 600; }
+.tbl-e { margin-right: 6px; }
+.tbl-note { font-size: 0.8rem; color: var(--muted); }
 </style>"""
 
 def page(path, *, title, description, view='battle', hero=None, extra='', a=None, b=None, jsonld=None, noindex=False):
@@ -163,6 +171,29 @@ for d in cfg['duels']:
     d['slug'] = f"{slugify(d['la'])}-vs-{slugify(d['lb'])}"
     DUELS.append(d)
 
+def tables(d, a, b, res, res_ef):
+    """Tableaux écrits en dur dans le HTML : lisibles par les moteurs sans JavaScript."""
+    la, lb = esc(d['la']), esc(d['lb'])
+    head = lambda first: (f'<thead><tr><th scope="col">{first}</th><th scope="col"><span class="tbl-e" aria-hidden="true">{a["e"]}</span>{la}</th>'
+                          f'<th scope="col"><span class="tbl-e" aria-hidden="true">{b["e"]}</span>{lb}</th></tr></thead>')
+    rows = []
+    for k, label, *_ in UNITS:
+        if k not in res: continue
+        r, e = res[k], res_ef.get(k)
+        qty = '' if k == 'kg' else f'<br><small>soit {mass(r["ma"])} / {mass(r["mb"])} d\'aliment</small>'
+        rows.append(f'<tr><th scope="row">{esc(label)}{qty}</th>'
+                    f'<td>{num(r["va"])} kg CO₂e' + (f'<br><small>{num(e["va"])} mPt</small>' if e else '') + '</td>'
+                    f'<td>{num(r["vb"])} kg CO₂e' + (f'<br><small>{num(e["vb"])} mPt</small>' if e else '') + '</td></tr>')
+    em = (f'<div class="tbl-wrap"><table class="tbl"><caption>Émissions et score environnemental, à apport égal</caption>'
+          f'{head("Pour…")}<tbody>{"".join(rows)}</tbody></table></div>')
+    comp = [('kcal', 'Énergie', 'kcal'), ('prot', 'Protéines', 'g'), ('gluc', 'Glucides', 'g'), ('lip', 'Lipides', 'g'), ('fib', 'Fibres', 'g')]
+    fmt = lambda v, u: '–' if v is None else f'{num(v) if v else "0"} {u}'
+    crow = ''.join(f'<tr><th scope="row">{n}</th><td>{fmt(a.get(k), u)}</td><td>{fmt(b.get(k), u)}</td></tr>' for k, n, u in comp)
+    co = (f'<div class="tbl-wrap"><table class="tbl"><caption>Composition pour 100 g</caption>'
+          f'{head("Nutriment")}<tbody>{crow}</tbody></table></div>')
+    return (f'      {em}\n      {co}\n      <p class="tbl-note">Sources : Agribalyse 4 (ADEME) pour les émissions (kg CO₂e) '
+            f'et le score environnemental unique (mPt), table Ciqual (ANSES) pour la composition.</p>')
+
 def duel_links(exclude=None):
     items = [f'<a class="chip" href="{{root}}duel/{d["slug"]}/"><span class="emoji" aria-hidden="true">{F[d["a"]]["e"]}</span>'
              f'<span>{esc(d["la"])}</span><small>vs</small><span class="emoji" aria-hidden="true">{F[d["b"]]["e"]}</span>'
@@ -209,7 +240,7 @@ for d in DUELS:
     title = f"{d['la']} ou {d['lb'].lower()} : lequel pollue le plus ? | {NAME}"
     r = res[k]
     lo_first = r['va'] <= r['vb']
-    desc = (f"{main} Comparez {d['pa']} et {d['pb']} au kilo, à calories égales et par nutriment, d'après Agribalyse 4.")
+    desc = main if len(main) <= 160 else main.split(' : ')[0] + ' : ' + main.split(' : ', 1)[1].split(', soit')[0] + '.'
     faq = [(f"{d['la']} ou {d['lb'].lower()} : lequel a le plus d'impact sur le climat ?", main)]
     for kk in ('kg', 'kcal', 'prot'):
         if kk in res and kk != k:
@@ -232,6 +263,10 @@ for d in DUELS:
       <p>Vous comparez maintenant d'autres aliments. <a href="./">Revenir à {esc(d['la'].lower())} ou {esc(d['lb'].lower())}</a>.</p>
     </header>"""
     extra = f"""    <section class="seo" data-page-duel>
+      <h2>Les chiffres : {esc(d['la'].lower())} et {esc(d['lb'].lower())}</h2>
+{tables(d, a, b, res, res_ef)}
+    </section>
+    <section class="seo" data-page-duel>
       <h2>Questions fréquentes</h2>
       <div class="faq">{''.join(f'<details{" open" if i == 0 else ""}><summary>{esc(q)}</summary><p>{esc(ans)}</p></details>' for i, (q, ans) in enumerate(faq))}</div>
     </section>

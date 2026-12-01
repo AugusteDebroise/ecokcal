@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Tempeh ou poulet : lequel pollue le plus ? | EcoKcal</title>
-<meta name="description" content="À protéines égales, l&#x27;avantage va au tempeh : 1,52 kg CO₂e pour 100 g de protéines, contre 2,41 pour le poulet, soit 1,6 fois moins. Comparez le tempeh et le poulet au kilo, à calories égales et par nutriment, d&#x27;après Agribalyse 4.">
+<meta name="description" content="À protéines égales, l&#x27;avantage va au tempeh : 1,52 kg CO₂e pour 100 g de protéines, contre 2,41 pour le poulet, soit 1,6 fois moins.">
 <link rel="canonical" href="https://ecokcal.fr/duel/tempeh-vs-poulet/">
 
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:site_name" content="EcoKcal">
 <meta property="og:title" content="Tempeh ou poulet : lequel pollue le plus ? | EcoKcal">
-<meta property="og:description" content="À protéines égales, l&#x27;avantage va au tempeh : 1,52 kg CO₂e pour 100 g de protéines, contre 2,41 pour le poulet, soit 1,6 fois moins. Comparez le tempeh et le poulet au kilo, à calories égales et par nutriment, d&#x27;après Agribalyse 4.">
+<meta property="og:description" content="À protéines égales, l&#x27;avantage va au tempeh : 1,52 kg CO₂e pour 100 g de protéines, contre 2,41 pour le poulet, soit 1,6 fois moins.">
 <meta property="og:url" content="https://ecokcal.fr/duel/tempeh-vs-poulet/">
 <meta name="twitter:card" content="summary">
 <meta name="theme-color" content="#0f7356">
@@ -33,6 +33,14 @@ img { max-width: 100%; }
 .crumbs { font-size: 0.84rem; color: var(--muted); }
 .crumbs a { color: var(--muted); }
 .credits { font-size: 0.8rem; color: var(--muted); }
+.tbl-wrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+.tbl { width: 100%; border-collapse: collapse; font-size: 0.92rem; font-variant-numeric: tabular-nums; }
+.tbl caption { text-align: left; font-weight: 600; padding: 12px 16px 4px; }
+.tbl th, .tbl td { padding: 8px 16px; text-align: right; border-top: 1px solid var(--line); white-space: nowrap; }
+.tbl th:first-child, .tbl td:first-child { text-align: left; white-space: normal; }
+.tbl thead th { color: var(--muted); font-weight: 600; }
+.tbl-e { margin-right: 6px; }
+.tbl-note { font-size: 0.8rem; color: var(--muted); }
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Tempeh ou poulet : lequel a le plus d'impact sur le climat ?", "acceptedAnswer": {"@type": "Answer", "text": "À protéines égales, l'avantage va au tempeh : 1,52 kg CO₂e pour 100 g de protéines, contre 2,41 pour le poulet, soit 1,6 fois moins."}}, {"@type": "Question", "name": "Et au kilo ?", "acceptedAnswer": {"@type": "Answer", "text": "Au kilo, l'avantage va au tempeh : 2,44 kg CO₂e, contre 7,24 pour le poulet, soit 3 fois moins."}}, {"@type": "Question", "name": "Et à calories égales ?", "acceptedAnswer": {"@type": "Answer", "text": "À calories égales, l'avantage va au tempeh : 1,56 kg CO₂e pour 1 000 kcal, contre 5,14 pour le poulet, soit 3,3 fois moins."}}, {"@type": "Question", "name": "Et pour l'ensemble de l'environnement ?", "acceptedAnswer": {"@type": "Answer", "text": "Sur le score environnemental unique d'Agribalyse (16 indicateurs : climat, eau, sols, particules…), à protéines égales, l'avantage va au tempeh : 0,127 mPt pour 100 g de protéines, contre 0,344 pour le poulet, soit 2,7 fois moins."}}, {"@type": "Question", "name": "Pourquoi comparer à apport égal plutôt qu'au kilo ?", "acceptedAnswer": {"@type": "Answer", "text": "Parce qu'on ne mange pas des kilos mais des calories et des nutriments. Deux aliments n'apportent pas la même chose pour 100 g : les comparer au kilo favorise les aliments riches en eau. Le détail du calcul est sur la page Méthode."}}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://ecokcal.fr/"}, {"@type": "ListItem", "position": 2, "name": "Duels", "item": "https://ecokcal.fr/duels/"}, {"@type": "ListItem", "position": 3, "name": "Tempeh ou poulet", "item": "https://ecokcal.fr/duel/tempeh-vs-poulet/"}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -435,6 +443,12 @@ select { width: auto; max-width: 100%; }
     <section class="panel">
       <div class="panel-head"><h2>Composition pour 100 g</h2><p>Source : table Ciqual (ANSES).</p></div>
       <div class="scroller"><div class="duel" id="b-nut"></div></div>
+    </section>
+    <section class="seo" data-page-duel>
+      <h2>Les chiffres : tempeh et poulet</h2>
+      <div class="tbl-wrap"><table class="tbl"><caption>Émissions et score environnemental, à apport égal</caption><thead><tr><th scope="col">Pour…</th><th scope="col"><span class="tbl-e" aria-hidden="true">🫛</span>Tempeh</th><th scope="col"><span class="tbl-e" aria-hidden="true">🍗</span>Poulet</th></tr></thead><tbody><tr><th scope="row">1 kg d&#x27;aliment</th><td>2,44 kg CO₂e<br><small>0,204 mPt</small></td><td>7,24 kg CO₂e<br><small>1,03 mPt</small></td></tr><tr><th scope="row">1 000 kcal<br><small>soit 637 g / 709 g d'aliment</small></th><td>1,56 kg CO₂e<br><small>0,13 mPt</small></td><td>5,14 kg CO₂e<br><small>0,734 mPt</small></td></tr><tr><th scope="row">100 g de protéines<br><small>soit 621 g / 332 g d'aliment</small></th><td>1,52 kg CO₂e<br><small>0,127 mPt</small></td><td>2,41 kg CO₂e<br><small>0,344 mPt</small></td></tr><tr><th scope="row">100 g de lipides<br><small>soit 2,13 kg / 5 kg d'aliment</small></th><td>5,2 kg CO₂e<br><small>0,435 mPt</small></td><td>36,2 kg CO₂e<br><small>5,17 mPt</small></td></tr></tbody></table></div>
+      <div class="tbl-wrap"><table class="tbl"><caption>Composition pour 100 g</caption><thead><tr><th scope="col">Nutriment</th><th scope="col"><span class="tbl-e" aria-hidden="true">🫛</span>Tempeh</th><th scope="col"><span class="tbl-e" aria-hidden="true">🍗</span>Poulet</th></tr></thead><tbody><tr><th scope="row">Énergie</th><td>157 kcal</td><td>141 kcal</td></tr><tr><th scope="row">Protéines</th><td>16,1 g</td><td>30,1 g</td></tr><tr><th scope="row">Glucides</th><td>7,89 g</td><td>0 g</td></tr><tr><th scope="row">Lipides</th><td>4,7 g</td><td>2 g</td></tr><tr><th scope="row">Fibres</th><td>6,2 g</td><td>0 g</td></tr></tbody></table></div>
+      <p class="tbl-note">Sources : Agribalyse 4 (ADEME) pour les émissions (kg CO₂e) et le score environnemental unique (mPt), table Ciqual (ANSES) pour la composition.</p>
     </section>
     <section class="seo" data-page-duel>
       <h2>Questions fréquentes</h2>
