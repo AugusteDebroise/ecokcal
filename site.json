@@ -1,9 +1,9 @@
 {
   "name": "EcoKcal",
   "tagline": "Comparez l'empreinte des aliments à apport égal",
-  "base_url": "https://augustedebroise.github.io/comparateur-alimentaire/",
-  "custom_domain": "",
-  "updated": "2026-10-30",
+  "base_url": "https://ecokcal.fr/",
+  "custom_domain": "ecokcal.fr",
+  "updated": "2026-12-01",
   "duels": [
     {"a": "Tofu, nature", "la": "Tofu", "pa": "le tofu", "b": "Poulet, filet, sans peau, cuit", "lb": "Poulet", "pb": "le poulet"},
     {"a": "Lentille verte, cuite", "la": "Lentilles", "pa": "les lentilles", "b": "Bœuf, steak haché 15% MG, cuit", "lb": "Bœuf", "pb": "le bœuf"},
