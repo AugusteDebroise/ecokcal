@@ -18,6 +18,7 @@ python3 build_site.py
 
 - `build_data.py` relie Agribalyse et Ciqual par le code aliment et attribue une image (emoji, `emoji.py`).
 - `build_site.py` génère le site statique dans `site/` à partir de `app.html` et `site.json` (nom, domaine, liste des duels).
+- `fetch_fonts.py` télécharge une fois les polices dans `fonts/` (hébergées sur le site, pas de Google Fonts). À relancer si la liste des emojis change.
 - `build_page.py` génère une version en une seule page, données incluses.
 
 Pour changer le nom ou le domaine, modifier `site.json` puis relancer `build_site.py`.

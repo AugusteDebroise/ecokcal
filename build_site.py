@@ -85,7 +85,11 @@ def sentence(d, k, r, ind='co2'):
 # ---------- Gabarit ----------
 head_tpl, body_tpl = template.split('</style>', 1)
 head_tpl += '</style>'
-head_tpl = head_tpl.replace('__HEAD_META__\n', '').replace('__EMOJI__', urllib.parse.quote(emojis))
+head_tpl = head_tpl.replace('__HEAD_META__\n', '')
+# Polices hébergées sur le site (fetch_fonts.py) au lieu de Google Fonts.
+head_tpl = re.sub(r'<link rel="preconnect"[^>]*>\n|<link rel="stylesheet" href="https://fonts\.googleapis\.com[^>]*>\n', '', head_tpl)
+assert 'googleapis' not in head_tpl and Path('fonts/fonts.css').exists(), 'lancer python3 fetch_fonts.py'
+head_tpl = '<link rel="stylesheet" href="__ROOT__fonts/fonts.css">\n' + head_tpl
 
 RESET = """<style>
 :root { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
@@ -154,7 +158,7 @@ def page(path, *, title, description, view='battle', hero=None, extra='', a=None
 <link rel="icon" href="{root}favicon.svg" type="image/svg+xml">
 {RESET}
 {ld}
-{head_tpl}
+{head_tpl.replace('__ROOT__', root)}
 </head>
 <body>"""
     out = OUT / path / 'index.html' if not path.endswith('.html') else OUT / path
@@ -291,11 +295,12 @@ p404 = (OUT / '404.html').read_text(encoding='utf-8')
 root_path = urllib.parse.urlparse(BASE).path
 p404 = p404.replace('href="./"', f'href="{root_path}"').replace('href="classement/"', f'href="{root_path}classement/"') \
            .replace('href="methode/"', f'href="{root_path}methode/"').replace('src="data/', f'src="{root_path}data/') \
-           .replace('href="favicon.svg"', f'href="{root_path}favicon.svg"').replace('"root": "./"', f'"root": "{root_path}"')
+           .replace('href="favicon.svg"', f'href="{root_path}favicon.svg"').replace('href="fonts/', f'href="{root_path}fonts/').replace('"root": "./"', f'"root": "{root_path}"')
 (OUT / '404.html').write_text(p404, encoding='utf-8')
 
 # Données, fichiers techniques
 (OUT / 'data').mkdir()
+shutil.copytree('fonts', OUT / 'fonts')
 (OUT / 'data' / 'foods.js').write_text('window.FOODS_DATA=' + json.dumps(foods, ensure_ascii=False, separators=(',', ':')) + ';\n', encoding='utf-8')
 (OUT / 'favicon.svg').write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y=".9em" font-size="90">🍽️</text></svg>', encoding='utf-8')
 (OUT / '.nojekyll').write_text('')
