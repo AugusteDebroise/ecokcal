@@ -118,7 +118,10 @@ img { max-width: 100%; }
 .tbl-note { font-size: 0.8rem; color: var(--muted); }
 </style>"""
 
-def page(path, *, title, description, view='battle', hero=None, extra='', a=None, b=None, jsonld=None, noindex=False):
+OG_DEFAULT = 'tofu-vs-poulet'  # image de partage des pages qui ne sont pas des duels
+OG_CARDS = []  # cartes à dessiner par make_og.py
+
+def page(path, *, title, description, view='battle', hero=None, extra='', a=None, b=None, jsonld=None, noindex=False, og=None):
     depth = path.count('/')
     root = '../' * depth
     url = BASE + path
@@ -153,7 +156,11 @@ def page(path, *, title, description, view='battle', hero=None, extra='', a=None
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(description)}">
 <meta property="og:url" content="{url}">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="{BASE}og/{og or OG_DEFAULT}.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{esc(og_alt.get(og or OG_DEFAULT, ''))}">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0f7356">
 <link rel="icon" href="{root}favicon.svg" type="image/svg+xml">
 {RESET}
@@ -206,6 +213,22 @@ def duel_links(exclude=None):
 
 if OUT.exists(): shutil.rmtree(OUT)
 OUT.mkdir()
+og_alt = {}
+def og_card(d):
+    a, b, res = compare(d)
+    k = d.get('u') or suggested(a, b)
+    r = res[k]
+    unit = 'kg CO₂e' + (' par kg' if k == 'kg' else f' pour {U[k][1]}')
+    lo_a = r['va'] <= r['vb']
+    x = max(r['va'], r['vb']) / min(r['va'], r['vb']) if min(r['va'], r['vb']) > 0 else None
+    win = d['pa'] if lo_a else d['pb']
+    verdict = (f"{U[k][2].capitalize()}, match nul" if x and x < 1.05 else
+               f"{U[k][2].capitalize()}, {win} émet {ratio(x)}× moins" if x else U[k][2].capitalize())
+    OG_CARDS.append(dict(slug=d['slug'], title=f"{d['la']} ou {d['lb'].lower()} ?", verdict=verdict, unit=unit,
+        a=dict(e=a['e'], label=d['la'], value=num(r['va']), win=lo_a), b=dict(e=b['e'], label=d['lb'], value=num(r['vb']), win=not lo_a)))
+    og_alt[d['slug']] = f"{d['la']} ou {d['lb'].lower()} : {verdict[0].lower() + verdict[1:]}. {num(r['va'])} contre {num(r['vb'])} {unit}."
+for d in DUELS: og_card(d)
+
 urls = []
 
 # Accueil
@@ -235,6 +258,7 @@ idx_hero = f"""    <header class="hero">
 urls.append(page('duels/', title=f"Tous les duels d'aliments : lequel pollue le plus ? | {NAME}",
     description=f"{len(DUELS)} duels d'aliments comparés à apport égal : tofu ou poulet, riz ou pâtes, beurre ou huile d'olive… Empreinte carbone d'après Agribalyse 4.",
     hero=idx_hero))
+
 
 for d in DUELS:
     a, b, res = compare(d)
@@ -285,7 +309,7 @@ for d in DUELS:
               {'@type': 'ListItem', 'position': 1, 'name': 'Accueil', 'item': BASE},
               {'@type': 'ListItem', 'position': 2, 'name': 'Duels', 'item': BASE + 'duels/'},
               {'@type': 'ListItem', 'position': 3, 'name': f"{d['la']} ou {d['lb'].lower()}", 'item': BASE + path}]}]
-    urls.append(page(path, title=title, description=desc, hero=hero, extra=extra, a=d['a'], b=d['b'], jsonld=ld))
+    urls.append(page(path, title=title, description=desc, hero=hero, extra=extra, a=d['a'], b=d['b'], jsonld=ld, og=d['slug']))
 
 # 404
 page('404.html', title=f'Page introuvable | {NAME}', description="Cette page n'existe pas.", noindex=True,
@@ -301,6 +325,13 @@ p404 = p404.replace('href="./"', f'href="{root_path}"').replace('href="classemen
 # Données, fichiers techniques
 (OUT / 'data').mkdir()
 shutil.copytree('fonts', OUT / 'fonts')
+# Images de partage : og/cards.json décrit les cartes, make_og.py dessine les PNG dans og/.
+Path('og').mkdir(exist_ok=True)
+Path('og/cards.json').write_text(json.dumps(OG_CARDS, ensure_ascii=False, indent=1), encoding='utf-8')
+missing = [c['slug'] for c in OG_CARDS if not Path(f"og/{c['slug']}.png").exists()]
+if missing: print('Images de partage manquantes, lancer python3 make_og.py :', len(missing))
+(OUT / 'og').mkdir()
+for png in Path('og').glob('*.png'): shutil.copy(png, OUT / 'og' / png.name)
 (OUT / 'data' / 'foods.js').write_text('window.FOODS_DATA=' + json.dumps(foods, ensure_ascii=False, separators=(',', ':')) + ';\n', encoding='utf-8')
 (OUT / 'favicon.svg').write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y=".9em" font-size="90">🍽️</text></svg>', encoding='utf-8')
 (OUT / '.nojekyll').write_text('')

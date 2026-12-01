@@ -1,0 +1,776 @@
+[
+ {
+  "slug": "tofu-vs-poulet",
+  "title": "Tofu ou poulet ?",
+  "verdict": "À protéines égales, le tofu émet 3,1× moins",
+  "unit": "kg CO₂e pour 100 g de protéines",
+  "a": {
+   "e": "🫛",
+   "label": "Tofu",
+   "value": "0,773",
+   "win": true
+  },
+  "b": {
+   "e": "🍗",
+   "label": "Poulet",
+   "value": "2,41",
+   "win": false
+  }
+ },
+ {
+  "slug": "lentilles-vs-boeuf",
+  "title": "Lentilles ou bœuf ?",
+  "verdict": "À protéines égales, les lentilles émet 28× moins",
+  "unit": "kg CO₂e pour 100 g de protéines",
+  "a": {
+   "e": "🫘",
+   "label": "Lentilles",
+   "value": "0,657",
+   "win": true
+  },
+  "b": {
+   "e": "🥩",
+   "label": "Bœuf",
+   "value": "18,1",
+   "win": false
+  }
+ },
+ {
+  "slug": "poulet-vs-boeuf",
+  "title": "Poulet ou bœuf ?",
+  "verdict": "À protéines égales, le poulet émet 7,5× moins",
+  "unit": "kg CO₂e pour 100 g de protéines",
+  "a": {
+   "e": "🍗",
+   "label": "Poulet",
+   "value": "2,41",
+   "win": true
+  },
+  "b": {
+   "e": "🥩",
+   "label": "Bœuf",
+   "value": "18,1",
+   "win": false
+  }
+ },
+ {
+  "slug": "tomate-vs-pates",
+  "title": "Tomate ou pâtes ?",
+  "verdict": "À glucides égaux, les pâtes émet 31× moins",
+  "unit": "kg CO₂e pour 100 g de glucides",
+  "a": {
+   "e": "🍅",
+   "label": "Tomate",
+   "value": "9,1",
+   "win": false
+  },
+  "b": {
+   "e": "🍝",
+   "label": "Pâtes",
+   "value": "0,291",
+   "win": true
+  }
+ },
+ {
+  "slug": "lait-de-soja-vs-lait-de-vache",
+  "title": "Lait de soja ou lait de vache ?",
+  "verdict": "À protéines égales, le lait de soja émet 2,1× moins",
+  "unit": "kg CO₂e pour 100 g de protéines",
+  "a": {
+   "e": "🫛",
+   "label": "Lait de soja",
+   "value": "1,33",
+   "win": true
+  },
+  "b": {
+   "e": "🥛",
+   "label": "Lait de vache",
+   "value": "2,82",
+   "win": false
+  }
+ },
+ {
+  "slug": "riz-vs-pates",
+  "title": "Riz ou pâtes ?",
+  "verdict": "À glucides égaux, les pâtes émet 1,1× moins",
+  "unit": "kg CO₂e pour 100 g de glucides",
+  "a": {
+   "e": "🍚",
+   "label": "Riz",
+   "value": "0,311",
+   "win": false
+  },
+  "b": {
+   "e": "🍝",
+   "label": "Pâtes",
+   "value": "0,291",
+   "win": true
+  }
+ },
+ {
+  "slug": "oeuf-vs-poulet",
+  "title": "Œuf ou poulet ?",
+  "verdict": "À protéines égales, l'œuf émet 1,1× moins",
+  "unit": "kg CO₂e pour 100 g de protéines",
+  "a": {
+   "e": "🥚",
+   "label": "Œuf",
+   "value": "2,24",
+   "win": true
+  },
+  "b": {
+   "e": "🍗",
+   "label": "Poulet",
+   "value": "2,41",
+   "win": false
+  }
+ },
+ {
+  "slug": "porc-vs-poulet",
+  "title": "Porc ou poulet ?",
+  "verdict": "À protéines égales, le poulet émet 1,2× moins",
+  "unit": "kg CO₂e pour 100 g de protéines",
+  "a": {
+   "e": "🍖",
+   "label": "Porc",
+   "value": "2,84",
+   "win": false
+  },
+  "b": {
+   "e": "🍗",
+   "label": "Poulet",
+   "value": "2,41",
+   "win": true
+  }
+ },
+ {
+  "slug": "saumon-vs-poulet",
+  "title": "Saumon ou poulet ?",
+  "verdict": "À protéines égales, le poulet émet 1,3× moins",
+  "unit": "kg CO₂e pour 100 g de protéines",
+  "a": {
+   "e": "🐟",
+   "label": "Saumon",
+   "value": "3,15",
+   "win": false
+  },
+  "b": {
+   "e": "🍗",
+   "label": "Poulet",
+   "value": "2,41",
+   "win": true
+  }
+ },
+ {
+  "slug": "tofu-vs-boeuf",
+  "title": "Tofu ou bœuf ?",
+  "verdict": "À protéines égales, le tofu émet 23× moins",
+  "unit": "kg CO₂e pour 100 g de protéines",
+  "a": {
+   "e": "🫛",
+   "label": "Tofu",
+   "value": "0,773",
+   "win": true
+  },
+  "b": {
+   "e": "🥩",
+   "label": "Bœuf",
+   "value": "18,1",
+   "win": false
+  }
+ },
+ {
+  "slug": "pois-chiches-vs-poulet",
+  "title": "Pois chiches ou poulet ?",
+  "verdict": "À protéines égales, les pois chiches émet 2,5× moins",
+  "unit": "kg CO₂e pour 100 g de protéines",
+  "a": {
+   "e": "🫘",
+   "label": "Pois chiches",
+   "value": "0,962",
+   "win": true
+  },
+  "b": {
+   "e": "🍗",
+   "label": "Poulet",
+   "value": "2,41",
+   "win": false
+  }
+ },
+ {
+  "slug": "seitan-vs-poulet",
+  "title": "Seitan ou poulet ?",
+  "verdict": "À protéines égales, le seitan émet 2,7× moins",
+  "unit": "kg CO₂e pour 100 g de protéines",
+  "a": {
+   "e": "🫛",
+   "label": "Seitan",
+   "value": "0,89",
+   "win": true
+  },
+  "b": {
+   "e": "🍗",
+   "label": "Poulet",
+   "value": "2,41",
+   "win": false
+  }
+ },
+ {
+  "slug": "tempeh-vs-poulet",
+  "title": "Tempeh ou poulet ?",
+  "verdict": "À protéines égales, le tempeh émet 1,6× moins",
+  "unit": "kg CO₂e pour 100 g de protéines",
+  "a": {
+   "e": "🫛",
+   "label": "Tempeh",
+   "value": "1,52",
+   "win": true
+  },
+  "b": {
+   "e": "🍗",
+   "label": "Poulet",
+   "value": "2,41",
+   "win": false
+  }
+ },
+ {
+  "slug": "steak-vegetal-vs-steak-hache",
+  "title": "Steak végétal ou steak haché ?",
+  "verdict": "À protéines égales, le steak végétal émet 9,8× moins",
+  "unit": "kg CO₂e pour 100 g de protéines",
+  "a": {
+   "e": "🍪",
+   "label": "Steak végétal",
+   "value": "1,86",
+   "win": true
+  },
+  "b": {
+   "e": "🥩",
+   "label": "Steak haché",
+   "value": "18,1",
+   "win": false
+  }
+ },
+ {
+  "slug": "dinde-vs-poulet",
+  "title": "Dinde ou poulet ?",
+  "verdict": "À protéines égales, le poulet émet 1,1× moins",
+  "unit": "kg CO₂e pour 100 g de protéines",
+  "a": {
+   "e": "🍗",
+   "label": "Dinde",
+   "value": "2,56",
+   "win": false
+  },
+  "b": {
+   "e": "🍗",
+   "label": "Poulet",
+   "value": "2,41",
+   "win": true
+  }
+ },
+ {
+  "slug": "thon-vs-poulet",
+  "title": "Thon ou poulet ?",
+  "verdict": "À protéines égales, le poulet émet 1,6× moins",
+  "unit": "kg CO₂e pour 100 g de protéines",
+  "a": {
+   "e": "🐟",
+   "label": "Thon",
+   "value": "3,93",
+   "win": false
+  },
+  "b": {
+   "e": "🍗",
+   "label": "Poulet",
+   "value": "2,41",
+   "win": true
+  }
+ },
+ {
+  "slug": "crevettes-vs-poulet",
+  "title": "Crevettes ou poulet ?",
+  "verdict": "À protéines égales, le poulet émet 3,8× moins",
+  "unit": "kg CO₂e pour 100 g de protéines",
+  "a": {
+   "e": "🦐",
+   "label": "Crevettes",
+   "value": "9,14",
+   "win": false
+  },
+  "b": {
+   "e": "🍗",
+   "label": "Poulet",
+   "value": "2,41",
+   "win": true
+  }
+ },
+ {
+  "slug": "cabillaud-vs-saumon",
+  "title": "Cabillaud ou saumon ?",
+  "verdict": "À protéines égales, le saumon émet 2,1× moins",
+  "unit": "kg CO₂e pour 100 g de protéines",
+  "a": {
+   "e": "🐟",
+   "label": "Cabillaud",
+   "value": "6,71",
+   "win": false
+  },
+  "b": {
+   "e": "🐟",
+   "label": "Saumon",
+   "value": "3,15",
+   "win": true
+  }
+ },
+ {
+  "slug": "agneau-vs-boeuf",
+  "title": "Agneau ou bœuf ?",
+  "verdict": "À protéines égales, l'agneau émet 1,2× moins",
+  "unit": "kg CO₂e pour 100 g de protéines",
+  "a": {
+   "e": "🍖",
+   "label": "Agneau",
+   "value": "14,9",
+   "win": true
+  },
+  "b": {
+   "e": "🥩",
+   "label": "Bœuf",
+   "value": "18,1",
+   "win": false
+  }
+ },
+ {
+  "slug": "haricots-rouges-vs-boeuf",
+  "title": "Haricots rouges ou bœuf ?",
+  "verdict": "À protéines égales, les haricots rouges émet 18× moins",
+  "unit": "kg CO₂e pour 100 g de protéines",
+  "a": {
+   "e": "🫘",
+   "label": "Haricots rouges",
+   "value": "0,981",
+   "win": true
+  },
+  "b": {
+   "e": "🥩",
+   "label": "Bœuf",
+   "value": "18,1",
+   "win": false
+  }
+ },
+ {
+  "slug": "oeuf-vs-tofu",
+  "title": "Œuf ou tofu ?",
+  "verdict": "À protéines égales, le tofu émet 2,9× moins",
+  "unit": "kg CO₂e pour 100 g de protéines",
+  "a": {
+   "e": "🥚",
+   "label": "Œuf",
+   "value": "2,24",
+   "win": false
+  },
+  "b": {
+   "e": "🫛",
+   "label": "Tofu",
+   "value": "0,773",
+   "win": true
+  }
+ },
+ {
+  "slug": "jambon-vs-poulet",
+  "title": "Jambon ou poulet ?",
+  "verdict": "À protéines égales, le poulet émet 1,5× moins",
+  "unit": "kg CO₂e pour 100 g de protéines",
+  "a": {
+   "e": "🍖",
+   "label": "Jambon",
+   "value": "3,63",
+   "win": false
+  },
+  "b": {
+   "e": "🍗",
+   "label": "Poulet",
+   "value": "2,41",
+   "win": true
+  }
+ },
+ {
+  "slug": "lait-d-amande-vs-lait-de-vache",
+  "title": "Lait d'amande ou lait de vache ?",
+  "verdict": "Au kilo, le lait d'amande émet 2,9× moins",
+  "unit": "kg CO₂e par kg",
+  "a": {
+   "e": "🌰",
+   "label": "Lait d'amande",
+   "value": "0,34",
+   "win": true
+  },
+  "b": {
+   "e": "🥛",
+   "label": "Lait de vache",
+   "value": "0,983",
+   "win": false
+  }
+ },
+ {
+  "slug": "yaourt-au-soja-vs-yaourt",
+  "title": "Yaourt au soja ou yaourt ?",
+  "verdict": "À protéines égales, le yaourt au soja émet 1,3× moins",
+  "unit": "kg CO₂e pour 100 g de protéines",
+  "a": {
+   "e": "🫛",
+   "label": "Yaourt au soja",
+   "value": "3,21",
+   "win": true
+  },
+  "b": {
+   "e": "🥣",
+   "label": "Yaourt",
+   "value": "4,16",
+   "win": false
+  }
+ },
+ {
+  "slug": "huile-d-olive-vs-beurre",
+  "title": "Huile d'olive ou beurre ?",
+  "verdict": "À lipides égaux, l'huile d'olive émet 5,8× moins",
+  "unit": "kg CO₂e pour 100 g de lipides",
+  "a": {
+   "e": "🫒",
+   "label": "Huile d'olive",
+   "value": "0,131",
+   "win": true
+  },
+  "b": {
+   "e": "🧈",
+   "label": "Beurre",
+   "value": "0,763",
+   "win": false
+  }
+ },
+ {
+  "slug": "margarine-vs-beurre",
+  "title": "Margarine ou beurre ?",
+  "verdict": "À lipides égaux, la margarine émet 2,1× moins",
+  "unit": "kg CO₂e pour 100 g de lipides",
+  "a": {
+   "e": "🧈",
+   "label": "Margarine",
+   "value": "0,361",
+   "win": true
+  },
+  "b": {
+   "e": "🧈",
+   "label": "Beurre",
+   "value": "0,763",
+   "win": false
+  }
+ },
+ {
+  "slug": "huile-de-tournesol-vs-huile-d-olive",
+  "title": "Huile de tournesol ou huile d'olive ?",
+  "verdict": "À lipides égaux, l'huile d'olive émet 1,6× moins",
+  "unit": "kg CO₂e pour 100 g de lipides",
+  "a": {
+   "e": "🌻",
+   "label": "Huile de tournesol",
+   "value": "0,216",
+   "win": false
+  },
+  "b": {
+   "e": "🫒",
+   "label": "Huile d'olive",
+   "value": "0,131",
+   "win": true
+  }
+ },
+ {
+  "slug": "huile-de-colza-vs-huile-de-palme",
+  "title": "Huile de colza ou huile de palme ?",
+  "verdict": "À lipides égaux, l'huile de palme émet 1,1× moins",
+  "unit": "kg CO₂e pour 100 g de lipides",
+  "a": {
+   "e": "🫗",
+   "label": "Huile de colza",
+   "value": "0,313",
+   "win": false
+  },
+  "b": {
+   "e": "🫗",
+   "label": "Huile de palme",
+   "value": "0,298",
+   "win": true
+  }
+ },
+ {
+  "slug": "avocat-vs-beurre",
+  "title": "Avocat ou beurre ?",
+  "verdict": "À lipides égaux, l'avocat émet 1,1× moins",
+  "unit": "kg CO₂e pour 100 g de lipides",
+  "a": {
+   "e": "🥑",
+   "label": "Avocat",
+   "value": "0,708",
+   "win": true
+  },
+  "b": {
+   "e": "🧈",
+   "label": "Beurre",
+   "value": "0,763",
+   "win": false
+  }
+ },
+ {
+  "slug": "amandes-vs-emmental",
+  "title": "Amandes ou emmental ?",
+  "verdict": "À lipides égaux, les amandes émet 8,1× moins",
+  "unit": "kg CO₂e pour 100 g de lipides",
+  "a": {
+   "e": "🌰",
+   "label": "Amandes",
+   "value": "0,219",
+   "win": true
+  },
+  "b": {
+   "e": "🧀",
+   "label": "Emmental",
+   "value": "1,77",
+   "win": false
+  }
+ },
+ {
+  "slug": "amandes-vs-cacahuetes",
+  "title": "Amandes ou cacahuètes ?",
+  "verdict": "À lipides égaux, les amandes émet 3,1× moins",
+  "unit": "kg CO₂e pour 100 g de lipides",
+  "a": {
+   "e": "🌰",
+   "label": "Amandes",
+   "value": "0,219",
+   "win": true
+  },
+  "b": {
+   "e": "🥜",
+   "label": "Cacahuètes",
+   "value": "0,682",
+   "win": false
+  }
+ },
+ {
+  "slug": "riz-vs-pomme-de-terre",
+  "title": "Riz ou pomme de terre ?",
+  "verdict": "À glucides égaux, le riz émet 2,4× moins",
+  "unit": "kg CO₂e pour 100 g de glucides",
+  "a": {
+   "e": "🍚",
+   "label": "Riz",
+   "value": "0,311",
+   "win": true
+  },
+  "b": {
+   "e": "🥔",
+   "label": "Pomme de terre",
+   "value": "0,761",
+   "win": false
+  }
+ },
+ {
+  "slug": "pates-vs-pomme-de-terre",
+  "title": "Pâtes ou pomme de terre ?",
+  "verdict": "À glucides égaux, les pâtes émet 2,6× moins",
+  "unit": "kg CO₂e pour 100 g de glucides",
+  "a": {
+   "e": "🍝",
+   "label": "Pâtes",
+   "value": "0,291",
+   "win": true
+  },
+  "b": {
+   "e": "🥔",
+   "label": "Pomme de terre",
+   "value": "0,761",
+   "win": false
+  }
+ },
+ {
+  "slug": "quinoa-vs-riz",
+  "title": "Quinoa ou riz ?",
+  "verdict": "À glucides égaux, le riz émet 1,4× moins",
+  "unit": "kg CO₂e pour 100 g de glucides",
+  "a": {
+   "e": "🌾",
+   "label": "Quinoa",
+   "value": "0,43",
+   "win": false
+  },
+  "b": {
+   "e": "🍚",
+   "label": "Riz",
+   "value": "0,311",
+   "win": true
+  }
+ },
+ {
+  "slug": "boulgour-vs-riz",
+  "title": "Boulgour ou riz ?",
+  "verdict": "À glucides égaux, le boulgour émet 1,5× moins",
+  "unit": "kg CO₂e pour 100 g de glucides",
+  "a": {
+   "e": "🌾",
+   "label": "Boulgour",
+   "value": "0,212",
+   "win": true
+  },
+  "b": {
+   "e": "🍚",
+   "label": "Riz",
+   "value": "0,311",
+   "win": false
+  }
+ },
+ {
+  "slug": "riz-complet-vs-riz-blanc",
+  "title": "Riz complet ou riz blanc ?",
+  "verdict": "À glucides égaux, le riz complet émet 1,1× moins",
+  "unit": "kg CO₂e pour 100 g de glucides",
+  "a": {
+   "e": "🍚",
+   "label": "Riz complet",
+   "value": "0,274",
+   "win": true
+  },
+  "b": {
+   "e": "🍚",
+   "label": "Riz blanc",
+   "value": "0,311",
+   "win": false
+  }
+ },
+ {
+  "slug": "pain-vs-pates",
+  "title": "Pain ou pâtes ?",
+  "verdict": "À glucides égaux, le pain émet 2,2× moins",
+  "unit": "kg CO₂e pour 100 g de glucides",
+  "a": {
+   "e": "🥖",
+   "label": "Pain",
+   "value": "0,133",
+   "win": true
+  },
+  "b": {
+   "e": "🍝",
+   "label": "Pâtes",
+   "value": "0,291",
+   "win": false
+  }
+ },
+ {
+  "slug": "patate-douce-vs-pomme-de-terre",
+  "title": "Patate douce ou pomme de terre ?",
+  "verdict": "À glucides égaux, la patate douce émet 1,2× moins",
+  "unit": "kg CO₂e pour 100 g de glucides",
+  "a": {
+   "e": "🍠",
+   "label": "Patate douce",
+   "value": "0,615",
+   "win": true
+  },
+  "b": {
+   "e": "🥔",
+   "label": "Pomme de terre",
+   "value": "0,761",
+   "win": false
+  }
+ },
+ {
+  "slug": "frites-vs-pomme-de-terre",
+  "title": "Frites ou pomme de terre ?",
+  "verdict": "À glucides égaux, les frites émet 2× moins",
+  "unit": "kg CO₂e pour 100 g de glucides",
+  "a": {
+   "e": "🥔",
+   "label": "Frites",
+   "value": "0,372",
+   "win": true
+  },
+  "b": {
+   "e": "🥔",
+   "label": "Pomme de terre",
+   "value": "0,761",
+   "win": false
+  }
+ },
+ {
+  "slug": "banane-vs-pomme",
+  "title": "Banane ou pomme ?",
+  "verdict": "À glucides égaux, la banane émet 1,1× moins",
+  "unit": "kg CO₂e pour 100 g de glucides",
+  "a": {
+   "e": "🍌",
+   "label": "Banane",
+   "value": "0,403",
+   "win": true
+  },
+  "b": {
+   "e": "🍎",
+   "label": "Pomme",
+   "value": "0,456",
+   "win": false
+  }
+ },
+ {
+  "slug": "orange-vs-jus-d-orange",
+  "title": "Orange ou jus d'orange ?",
+  "verdict": "À glucides égaux, l'orange émet 1,8× moins",
+  "unit": "kg CO₂e pour 100 g de glucides",
+  "a": {
+   "e": "🍊",
+   "label": "Orange",
+   "value": "0,689",
+   "win": true
+  },
+  "b": {
+   "e": "🍊",
+   "label": "Jus d'orange",
+   "value": "1,22",
+   "win": false
+  }
+ },
+ {
+  "slug": "chocolat-noir-vs-chocolat-au-lait",
+  "title": "Chocolat noir ou chocolat au lait ?",
+  "verdict": "À lipides égaux, match nul",
+  "unit": "kg CO₂e pour 100 g de lipides",
+  "a": {
+   "e": "🍫",
+   "label": "Chocolat noir",
+   "value": "4,12",
+   "win": false
+  },
+  "b": {
+   "e": "🍫",
+   "label": "Chocolat au lait",
+   "value": "3,98",
+   "win": true
+  }
+ },
+ {
+  "slug": "miel-vs-sucre",
+  "title": "Miel ou sucre ?",
+  "verdict": "À glucides égaux, le sucre émet 67× moins",
+  "unit": "kg CO₂e pour 100 g de glucides",
+  "a": {
+   "e": "🍯",
+   "label": "Miel",
+   "value": "5,22",
+   "win": false
+  },
+  "b": {
+   "e": "🍬",
+   "label": "Sucre",
+   "value": "0,0783",
+   "win": true
+  }
+ }
+]
