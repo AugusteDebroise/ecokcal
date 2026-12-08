@@ -265,11 +265,28 @@ for d in DUELS:
     k = d.get('u') or suggested(a, b)
     main = sentence(d, k, res[k])
     path = f"duel/{d['slug']}/"
-    title = f"{d['la']} ou {d['lb'].lower()} : lequel pollue le plus ? | {NAME}"
+    nut = {'prot': 'protéines', 'gluc': 'glucides', 'lip': 'lipides'}.get(k)
+    base = f"{d['la']} ou {d['lb'].lower()} : calories, {nut + ' ' if nut else ''}et CO₂".replace(', et', ' et')
+    title = base + f" | {NAME}" if len(base) <= 50 else base
     r = res[k]
     lo_first = r['va'] <= r['vb']
-    desc = main if len(main) <= 160 else main.split(' : ')[0] + ' : ' + main.split(' : ', 1)[1].split(', soit')[0] + '.'
+    g = lambda v: num(v or 0) if v else '0'
+    nutri = (f"Pour 100 g, {d['pa']} apporte {g(a['kcal'])} kcal" + (f" et {g(a[k])} g de {nut}" if nut else '') +
+             f", {d['pb']} {g(b['kcal'])} kcal" + (f" et {g(b[k])} g" if nut else '') + '.')
+    nutri = nutri[0].upper() + nutri[1:]
+    x = max(r['va'], r['vb']) / min(r['va'], r['vb']) if min(r['va'], r['vb']) > 0 else None
+    climat = (f" {U[k][2].capitalize()}, {d['pa'] if lo_first else d['pb']} émet {ratio(x)} fois moins de CO₂e." if x and x >= 1.05
+              else f" {U[k][2].capitalize()}, leur empreinte carbone est proche.")
+    desc = nutri + climat
     faq = [(f"{d['la']} ou {d['lb'].lower()} : lequel a le plus d'impact sur le climat ?", main)]
+    more = lambda va, vb: d['pa'] if va > vb else d['pb']
+    faq.append((f"{d['la']} ou {d['lb'].lower()} : lequel est le plus calorique ?",
+                f"Pour 100 g, {d['pa']} apporte {g(a['kcal'])} kcal et {d['pb']} {g(b['kcal'])} kcal (table Ciqual de l'ANSES)." +
+                ('' if abs(a['kcal'] - b['kcal']) < 0.05 * max(a['kcal'], b['kcal'], 1) else
+                 f" C'est donc {more(a['kcal'], b['kcal'])} qui apporte le plus de calories.")))
+    faq.append((f"Lequel contient le plus de protéines, de glucides et de lipides ?",
+                f"Pour 100 g : protéines {g(a['prot'])} g contre {g(b['prot'])} g, glucides {g(a['gluc'])} g contre {g(b['gluc'])} g, "
+                f"lipides {g(a['lip'])} g contre {g(b['lip'])} g ({d['pa']} puis {d['pb']})."))
     for kk in ('kg', 'kcal', 'prot'):
         if kk in res and kk != k:
             faq.append((f"Et {U[kk][2]} ?", sentence(d, kk, res[kk])))
